@@ -1,0 +1,5 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>中式梦核：水下游乐园</title><style>body{margin:0;display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f4f7f9;color:#345}div{text-align:center}</style></head><body><div><p>中式梦核：水下游乐园</p><p id="p">加载中 0%</p></div><script>
+(async()=>{const N=7;let done=0;const bufs=await Promise.all(Array.from({length:N},(_,i)=>fetch('part-0'+i+'.txt').then(r=>r.arrayBuffer()).then(b=>{done++;document.getElementById('p').textContent='加载中 '+Math.round(done/N*100)+'%';return new Uint8Array(b)})));
+let len=bufs.reduce((a,b)=>a+b.length,0);const all=new Uint8Array(len);let o=0;for(const b of bufs){all.set(b,o);o+=b.length}
+const html=new TextDecoder('utf-8').decode(all);document.open();document.write(html);document.close();})();
+</script></body></html>
